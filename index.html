@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Declare support for both light and dark themes -->
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('convertx-theme');
+      } catch (e) {}
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) {
+        meta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+      }
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var resolved = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', resolved);
+    })();
+  </script>
+  <title>ConvertX — Convert Anything, Anytime!</title>
+  <meta name="description" content="ConvertX — Your smart and simple destination for fast and accurate unit conversions across 12 categories.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="cx-page-loading">
+  <a class="skip-link visually-hidden-focusable" href="#converter">Skip to unit converter</a>
+
+  <!-- Navbar -->
+  <header class="sticky-top site-header">
+    <nav class="navbar navbar-expand-xl" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home">
+          <span class="brand-mark d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+            <i class="bi bi-arrow-left-right"></i>
+          </span>
+          <span>Convert<span class="brand-accent">X</span></span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-xl-3">
+          <button
+            type="button"
+            id="themeToggleBtn"
+            class="btn btn-theme-toggle d-inline-flex align-items-center gap-2"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+            title="Switch light/dark theme"
+          >
+            <i class="bi bi-sun-fill theme-icon-light" aria-hidden="true"></i>
+            <i class="bi bi-moon-stars-fill theme-icon-dark" aria-hidden="true"></i>
+            <span class="theme-label-light d-none d-sm-inline">Light</span>
+            <span class="theme-label-dark d-none d-sm-inline">Dark</span>
+          </button>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-xl-2" id="mainNavbar">
+          <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-xl-1">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#converter">Converter</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="#favorites">Favorites</a></li>
+            <li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home / Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-backdrop" aria-hidden="true">
+        <span class="hero-orb hero-orb-1"></span>
+        <span class="hero-orb hero-orb-2"></span>
+        <span class="floating-chip floating-chip-1"><i class="bi bi-rulers me-1"></i>m → ft</span>
+        <span class="floating-chip floating-chip-2"><i class="bi bi-thermometer-half me-1"></i>°C ↔ °F</span>
+        <span class="floating-chip floating-chip-3"><i class="bi bi-lightning-charge me-1"></i>kW → hp</span>
+      </div>
+
+      <div class="container position-relative">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 hero-animate">
+            <span class="hero-badge d-inline-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-stars" aria-hidden="true"></i>
+              <span>12 Categories &bull; Instant Precision</span>
+            </span>
+            <h1 class="hero-title mb-3">Convert Anything, Anytime!</h1>
+            <p class="hero-subtitle mb-4">
+              Your smart and simple destination for fast and accurate unit conversions.
+            </p>
+            <div class="d-flex flex-wrap gap-3 align-items-center">
+              <a href="#converter" class="btn btn-cx-primary btn-lg px-4 py-2 hero-cta d-inline-flex align-items-center gap-2">
+                <span>Get Started</span>
+                <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+              </a>
+              <a href="#categories" class="btn btn-cx-secondary btn-lg px-4 py-2 d-inline-flex align-items-center gap-2">
+                <span>Explore Categories</span>
+                <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="hero-stats d-flex flex-wrap gap-4 mt-4 pt-3">
+              <div class="stat-pill">
+                <strong class="d-block">12</strong>
+                <span>Categories</span>
+              </div>
+              <div class="stat-pill">
+                <strong class="d-block">70+</strong>
+                <span>Units Supported</span>
+              </div>
+              <div class="stat-pill">
+                <strong class="d-block">100%</strong>
+                <span>Offline Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 hero-animate-delayed">
+            <div class="hero-showcase-card glass-panel p-4">
+              <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom cx-divider">
+                <span class="fw-semibold small text-uppercase tracking-wider cx-muted-text">Quick Launch</span>
+                <span class="cx-pill-badge">Click any card to convert</span>
+              </div>
+              <div class="row g-2" id="categoryCardsGrid">
+                <!-- Populated dynamically by js/app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unit Converter Dashboard Section -->
+    <section id="converter" class="converter-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="text-center mx-auto section-header mb-4">
+          <span class="section-eyebrow">Interactive Dashboard</span>
+          <h2 class="section-title mt-2 mb-2">Smart Unit Converter</h2>
+          <p class="section-lead mb-0">
+            Search any unit across all 12 categories, use quick conversion shortcuts, or convert live with your keyboard.
+          </p>
+        </div>
+
+        <!-- Global Unit Search & Quick Shortcuts Bar -->
+        <div class="dashboard-toolbar glass-panel p-3 p-md-4 rounded-4 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-lg-5 position-relative">
+              <label for="unitSearchInput" class="visually-hidden">Search units across all categories</label>
+              <div class="input-group">
+                <span class="input-group-text cx-search-addon"><i class="bi bi-search" aria-hidden="true"></i></span>
+                <input
+                  type="search"
+                  id="unitSearchInput"
+                  class="form-control"
+                  placeholder="Search units (e.g. mile, psi, kelvin, radian)..."
+                  autocomplete="off"
+                  aria-expanded="false"
+                  aria-controls="unitSearchResults"
+                >
+                <span class="input-group-text cx-kbd-hint d-none d-sm-flex" title="Press / to search">/</span>
+              </div>
+              <div id="unitSearchResults" class="unit-search-dropdown glass-panel" role="listbox" hidden></div>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-semibold cx-muted-text me-1">
+                  <i class="bi bi-lightning-fill text-warning me-1" aria-hidden="true"></i>Quick:
+                </span>
+                <div id="quickShortcuts" class="d-flex flex-wrap gap-2">
+                  <!-- Populated dynamically by js/app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs-wrap mb-4" role="tablist" aria-label="Conversion categories" id="categoryTabs">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+
+        <div class="row g-4 align-items-start">
+          <!-- Main Converter Panel -->
+          <div class="col-lg-8">
+            <div class="card converter-card glass-panel border-0">
+              <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom cx-divider">
+                  <div class="d-flex align-items-center gap-3">
+                    <span id="activeCategoryIcon" class="category-icon-badge" aria-hidden="true">
+                      <i class="bi bi-rulers"></i>
+                    </span>
+                    <div>
+                      <h3 id="activeCategoryTitle" class="h5 mb-0 fw-bold">Length</h3>
+                      <small id="activeCategoryHint" class="cx-muted-text">Metric &amp; Imperial distance units</small>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <label for="precisionSelect" class="form-label mb-0 small cx-muted-text fw-medium">Decimals</label>
+                    <select id="precisionSelect" class="form-select form-select-sm w-auto" aria-label="Decimal precision">
+                      <option value="2">2</option>
+                      <option value="4">4</option>
+                      <option value="6" selected>6</option>
+                      <option value="8">8</option>
+                    </select>
+                  </div>
+                </div>
+
+                <form id="converterForm" novalidate>
+                  <!-- Value Input -->
+                  <div class="mb-4">
+                    <label for="inputValue" class="form-label fw-semibold">Enter Value</label>
+                    <div class="input-group input-group-lg">
+                      <input
+                        type="text"
+                        inputmode="decimal"
+                        id="inputValue"
+                        class="form-control mono-input"
+                        placeholder="e.g. 25 or 12.5"
+                        value="1"
+                        autocomplete="off"
+                        aria-invalid="false"
+                        data-error="inputValidationMessage"
+                      >
+                      <button
+                        type="button"
+                        id="clearBtn"
+                        class="btn btn-cx-secondary px-3"
+                        title="Reset all input fields (Alt+R)"
+                        aria-label="Reset input fields"
+                      >
+                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                        <span class="ms-1 d-none d-sm-inline">Reset</span>
+                      </button>
+                    </div>
+                    <div id="inputValidationMessage" class="validation-message mt-2" role="alert" hidden></div>
+                  </div>
+
+                  <!-- From / Swap / To Controls -->
+                  <div class="row g-3 align-items-end mb-4">
+                    <div class="col-md-5">
+                      <label for="fromUnit" class="form-label fw-semibold">From Unit</label>
+                      <select id="fromUnit" class="form-select form-select-lg cx-select" aria-label="From unit"></select>
+                    </div>
+
+                    <div class="col-md-2 d-flex justify-content-center">
+                      <button
+                        type="button"
+                        id="swapBtn"
+                        class="btn btn-swap w-100 w-md-auto"
+                        title="Swap From and To units (Alt+S)"
+                        aria-label="Swap From and To units"
+                      >
+                        <i class="bi bi-arrow-left-right swap-icon" aria-hidden="true"></i>
+                        <span class="ms-2 d-md-none">Swap Units</span>
+                      </button>
+                    </div>
+
+                    <div class="col-md-5">
+                      <label for="toUnit" class="form-label fw-semibold">To Unit</label>
+                      <select id="toUnit" class="form-select form-select-lg cx-select" aria-label="To unit"></select>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- Highlighted Result Display Box -->
+                <div class="result-panel p-4 rounded-4">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                    <div class="flex-grow-1 min-w-0">
+                      <span class="result-caption text-uppercase small fw-semibold">Converted Result</span>
+                      <div class="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                        <output id="resultValue" for="inputValue fromUnit toUnit" class="result-number mono-input">100</output>
+                        <span id="resultUnitLabel" class="result-unit fw-medium">Centimeter (cm)</span>
+                      </div>
+                      <p id="formulaDisplay" class="formula-text mb-0 mt-2 small cx-muted-text">
+                        Formula: 1 m = 100 cm
+                      </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        id="copyBtn"
+                        class="btn btn-cx-primary d-inline-flex align-items-center gap-2"
+                        title="Copy converted value (Alt+C)"
+                      >
+                        <i class="bi bi-clipboard" id="copyIcon" aria-hidden="true"></i>
+                        <span id="copyBtnText">Copy Result</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="favoriteBtn"
+                        class="btn btn-cx-secondary btn-favorite d-inline-flex align-items-center gap-2"
+                        title="Mark this conversion as favorite"
+                        aria-pressed="false"
+                      >
+                        <i class="bi bi-star" id="favoriteIcon" aria-hidden="true"></i>
+                        <span id="favoriteBtnText">Favorite</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="saveHistoryBtn"
+                        class="btn btn-cx-secondary d-inline-flex align-items-center gap-2"
+                        title="Save this conversion to history (Enter)"
+                      >
+                        <i class="bi bi-bookmark-plus" aria-hidden="true"></i>
+                        <span>Save</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div id="actionFeedback" class="action-feedback small mt-2" aria-live="polite"></div>
+                </div>
+
+                <!-- Keyboard Shortcuts Bar -->
+                <div class="keyboard-hints d-flex flex-wrap align-items-center gap-3 mt-3 pt-3 border-top cx-divider small cx-muted-text">
+                  <span><kbd>Enter</kbd> Save</span>
+                  <span><kbd>Alt</kbd>+<kbd>S</kbd> Swap</span>
+                  <span><kbd>Alt</kbd>+<kbd>C</kbd> Copy</span>
+                  <span><kbd>Alt</kbd>+<kbd>R</kbd> Reset</span>
+                  <span><kbd>/</kbd> Search Units</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Conversions Sidebar -->
+          <div class="col-lg-4">
+            <aside class="card history-card glass-panel border-0" aria-label="Recent conversions">
+              <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom cx-divider">
+                  <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-activity" aria-hidden="true"></i>
+                    <span>Recent Conversions</span>
+                  </h3>
+                  <a href="#history" class="small text-decoration-none cx-link-muted">View All</a>
+                </div>
+                <p class="small cx-muted-text mb-3">
+                  Your latest conversion activity updates automatically. Click any entry to reload it.
+                </p>
+                <div id="recentActivityList" class="history-list">
+                  <div class="empty-history text-center py-4 px-2 rounded-3">
+                    <i class="bi bi-clock fs-3 d-block mb-2 opacity-50" aria-hidden="true"></i>
+                    <p class="small mb-0 cx-muted-text">Start converting to see your recent activity here.</p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Showcase Section -->
+    <section id="categories" class="categories-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="section-eyebrow">All 12 Categories</span>
+            <h2 class="section-title mt-2 mb-1">Explore Supported Categories</h2>
+            <p class="section-lead mb-0">From everyday length and cooking volume to pressure, energy, power, and angles.</p>
+          </div>
+          <a href="#converter" class="btn btn-cx-secondary btn-sm">Back to Converter</a>
+        </div>
+        <div class="row g-3" id="allCategoriesGrid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favorites" class="favorites-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="section-eyebrow">Pinned Shortcuts</span>
+            <h2 class="section-title mt-2 mb-1">Favorite Conversions</h2>
+            <p class="section-lead mb-0">Star frequently used unit pairs in the converter to access them with one click.</p>
+          </div>
+          <button type="button" id="clearFavoritesBtn" class="btn btn-cx-secondary btn-sm" disabled>
+            <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Clear Favorites
+          </button>
+        </div>
+
+        <div id="favoritesGrid" class="row g-3">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversion History Section -->
+    <section id="history" class="history-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="section-eyebrow">Saved Activity</span>
+            <h2 class="section-title mt-2 mb-1">Conversion History</h2>
+            <p class="section-lead mb-0">Saved in your browser via localStorage. Click any conversion to reopen it.</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn btn-cx-secondary btn-sm" disabled>
+            <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Clear All History
+          </button>
+        </div>
+
+        <div id="historyList" class="row g-3">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <span class="section-eyebrow">About Us</span>
+            <h2 class="section-title mt-2 mb-3">Built for Clarity, Speed, and Precision</h2>
+            <p class="cx-muted-text mb-3">
+              <strong>ConvertX</strong> was crafted to replace cluttered, ad-heavy unit converters with a clean,
+              interactive workspace. Whether you are a student, engineer, developer, traveler, or home cook,
+              ConvertX puts 12 scientific and everyday measurement categories right at your fingertips.
+            </p>
+            <p class="cx-muted-text mb-0">
+              Every calculation runs locally in your browser using verified conversion constants and dedicated
+              pairwise temperature formulas for Celsius, Fahrenheit, and Kelvin — delivering instant results
+              with zero external API delays.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="feature-tile glass-panel p-4 h-100">
+                  <div class="feature-icon mb-3"><i class="bi bi-calculator-fill" aria-hidden="true"></i></div>
+                  <h3 class="h6 fw-bold">Verified Math</h3>
+                  <p class="small cx-muted-text mb-0">Accurate base-unit ratios plus dedicated formulas for temperature scales.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-tile glass-panel p-4 h-100">
+                  <div class="feature-icon mb-3"><i class="bi bi-lightning-fill" aria-hidden="true"></i></div>
+                  <h3 class="h6 fw-bold">Instant &amp; Keyboard Ready</h3>
+                  <p class="small cx-muted-text mb-0">Real-time output as you type, plus keyboard shortcuts and unit search.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-tile glass-panel p-4 h-100">
+                  <div class="feature-icon mb-3"><i class="bi bi-star-fill" aria-hidden="true"></i></div>
+                  <h3 class="h6 fw-bold">Favorites &amp; History</h3>
+                  <p class="small cx-muted-text mb-0">Pin frequent conversions and revisit recent calculations anytime via localStorage.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="feature-tile glass-panel p-4 h-100">
+                  <div class="feature-icon mb-3"><i class="bi bi-shield-check" aria-hidden="true"></i></div>
+                  <h3 class="h6 fw-bold">Smart Validation</h3>
+                  <p class="small cx-muted-text mb-0">Catches invalid text and physical limits such as below absolute zero.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section py-5 reveal-section">
+      <div class="container py-lg-3">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <span class="section-eyebrow">Contact Us</span>
+            <h2 class="section-title mt-2 mb-3">Have Feedback or a Unit Request?</h2>
+            <p class="cx-muted-text mb-4">
+              Want another measurement unit or specialty engineering scale added to ConvertX?
+              Send us a message using the form or reach out directly.
+            </p>
+            <div class="d-flex flex-column gap-3">
+              <div class="contact-info-item glass-panel p-3 rounded-4 d-flex align-items-center gap-3">
+                <span class="category-icon-badge" aria-hidden="true"><i class="bi bi-envelope"></i></span>
+                <div>
+                  <div class="small cx-muted-text">Email</div>
+                  <div class="fw-semibold">support@convertx.app</div>
+                </div>
+              </div>
+              <div class="contact-info-item glass-panel p-3 rounded-4 d-flex align-items-center gap-3">
+                <span class="category-icon-badge" aria-hidden="true"><i class="bi bi-clock"></i></span>
+                <div>
+                  <div class="small cx-muted-text">Availability</div>
+                  <div class="fw-semibold">24/7 Browser-Based Utility</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="card glass-panel border-0 p-4 p-md-5 contact-card">
+              <form id="contactForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label fw-semibold">Your Name</label>
+                    <input
+                      type="text"
+                      id="contactName"
+                      class="form-control"
+                      placeholder="Alex Morgan"
+                      required
+                      minlength="2"
+                      aria-invalid="false"
+                      data-error="contactNameError"
+                    >
+                    <div id="contactNameError" class="validation-message mt-1" hidden>Please enter your name (at least 2 characters).</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label fw-semibold">Email Address</label>
+                    <input
+                      type="email"
+                      id="contactEmail"
+                      class="form-control"
+                      placeholder="alex@example.com"
+                      required
+                      aria-invalid="false"
+                      data-error="contactEmailError"
+                    >
+                    <div id="contactEmailError" class="validation-message mt-1" hidden>Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactTopic" class="form-label fw-semibold">Topic</label>
+                    <select id="contactTopic" class="form-select cx-select">
+                      <option value="Feature / Unit Request">Feature / Unit Request</option>
+                      <option value="Formula Feedback">Formula Feedback</option>
+                      <option value="General Question">General Question</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label fw-semibold">Message</label>
+                    <textarea
+                      id="contactMessage"
+                      class="form-control"
+                      rows="4"
+                      placeholder="Tell us which units or improvements you would like to see..."
+                      required
+                      minlength="10"
+                      aria-invalid="false"
+                      data-error="contactMessageError"
+                    ></textarea>
+                    <div id="contactMessageError" class="validation-message mt-1" hidden>Please enter a message of at least 10 characters.</div>
+                  </div>
+                  <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+                    <button type="submit" class="btn btn-cx-primary px-4 py-2 d-inline-flex align-items-center gap-2">
+                      <i class="bi bi-send" aria-hidden="true"></i>
+                      <span>Send Message</span>
+                    </button>
+                    <button type="reset" class="btn btn-cx-secondary px-3 py-2">Clear Form</button>
+                  </div>
+                </div>
+                <div id="contactFeedback" class="action-feedback mt-3" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer py-5">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold" href="#home">
+            <span class="brand-mark d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+              <i class="bi bi-arrow-left-right"></i>
+            </span>
+            <span>Convert<span class="brand-accent">X</span></span>
+          </a>
+          <p class="small cx-muted-text mt-2 mb-0" style="max-width: 34ch;">
+            Your smart and simple destination for fast and accurate unit conversions across science, engineering, and daily life.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Quick Links</h3>
+          <ul class="list-unstyled footer-links d-flex flex-column gap-2 mb-0">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#converter">Unit Converter</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#favorites">Favorites</a></li>
+            <li><a href="#history">Conversion History</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-5">
+          <h3 class="h6 fw-bold mb-3">Available Conversion Categories</h3>
+          <div id="footerCategoriesList" class="d-flex flex-wrap gap-2">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4 cx-divider">
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="small cx-muted-text mb-0">
+          &copy; <span id="currentYear">2026</span> ConvertX. All rights reserved.
+        </p>
+        <p class="small cx-muted-text mb-0">
+          Fast &bull; Accurate &bull; 100% Client-Side
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <!-- ConvertX Application Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>
